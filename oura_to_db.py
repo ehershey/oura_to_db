@@ -3,6 +3,7 @@
 Download Oura activity data and save in database
 """
 
+import certifi
 import argparse
 import sys
 import time
@@ -38,7 +39,7 @@ def sentry_init(debug=False):
     )
 
 
-autoupdate_version = 391
+autoupdate_version = 396
 
 DB_URL = os.environ["OURA_MONGODB_URI"]
 
@@ -322,7 +323,7 @@ def store_activity(activity=None, dry_run=False):
 
 @sentry_sdk.trace
 def get_collection():
-    mongoclient = MongoClient(DB_URL)
+    mongoclient = MongoClient(DB_URL,tlsCAFile=certifi.where(),connectTimeoutMS=5000,timeoutMS=4000,socketTimeoutMS=3000,serverSelectionTimeoutMS=2000,waitQueueTimeoutMS=1000)
 
     database = mongoclient[DB_NAME]
 

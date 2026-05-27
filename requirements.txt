@@ -18,3 +18,5 @@ timezonefinder
 gunicorn
 jsonify
 psutil
+#certifi==2019.3.9
+certifi
