@@ -15,8 +15,8 @@ from sentry_sdk.integrations.flask import FlaskIntegration
 
 sentry_sdk.init(
     traces_sample_rate=1.0,
-    profiles_sample_rate=1.0,
-    enable_tracing=True,
+    # profiles_sample_rate=1.0,
+    # enable_tracing=True,
     integrations=[
         FlaskIntegration(),
     ],
