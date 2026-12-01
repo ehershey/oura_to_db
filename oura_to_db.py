@@ -29,8 +29,7 @@ sentry_sdk.init(
 def sentry_init(debug=False):
     sentry_sdk.init(
         traces_sample_rate=1.0,
-        # profiles_sample_rate=1.0,
-        # enable_tracing=True,
+        profile_lifecycle="trace",
         integrations=[
             PyMongoIntegration(),
         ],
@@ -39,7 +38,7 @@ def sentry_init(debug=False):
     )
 
 
-autoupdate_version = 398
+autoupdate_version = 400
 
 DB_URL = os.environ["OURA_MONGODB_URI"]
 
